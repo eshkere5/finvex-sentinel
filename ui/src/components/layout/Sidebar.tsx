@@ -16,7 +16,7 @@ export interface SidebarGroup {
 export function Sidebar({ groups, settings, current }: { groups: SidebarGroup[]; settings: SidebarItem; current: string }) {
   return (
     <aside aria-label="Навигация" className="hidden border-r border-line bg-canvas md:fixed md:inset-y-0 md:left-0 md:z-nav md:flex md:w-[232px] md:flex-col">
-      <a href="#terminal" className="flex h-14 shrink-0 items-center px-5 focus-visible:outline-offset-[-2px]" aria-label="Finvex, на главную">
+      <a href="#terminal" className="flex h-14 shrink-0 items-center px-5 focus-visible:outline-offset-[-2px]" aria-label="Finvex Sentinel, на главную">
         <Logo />
       </a>
 

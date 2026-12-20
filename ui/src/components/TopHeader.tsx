@@ -78,7 +78,7 @@ export function TopHeader({ title, description, terminal }: { title: string; des
   const on = Object.values(enabled).filter(Boolean).length;
   const enforceN = agents.data ? agents.data.items.filter(a => a.mode === 'enforce' && !a.revoked).length : null;
   // Демо-флаг приходит в index.html до первого рендера: баннер не появляется позже и не сдвигает страницу.
-  const demoMeta = typeof document !== 'undefined' && document.querySelector('meta[name="finvex-demo"]')?.getAttribute('content') === '1';
+  const demoMeta = typeof document !== 'undefined' && document.querySelector('meta[name="finvex-sentinel"]')?.getAttribute('content') === '1';
   const demo = Boolean(demoMeta || state.data?.demo || tick?.demo);
   const data = dataStatus(tick, assetStatus, assetError, Boolean(terminal), demo, Boolean(state.data));
 

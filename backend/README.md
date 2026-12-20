@@ -1,4 +1,4 @@
-# Backend Finvex Demo
+# Backend Finvex Sentinel
 
 Python-пакет `finvex` демо-стенда: gateway/guard, мандаты и согласования, портфель/брокер
 порты, сверка, runtime, сценарий, SQLite и UI API.

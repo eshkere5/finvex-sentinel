@@ -90,6 +90,7 @@ def make_server(gw: Gateway, host: str, port: int, out_dir: Path, root: "Path | 
     token = secrets.token_urlsafe(24)
     demo_mode = bool(getattr(gw, "demo", False))
     read_only = bool(getattr(gw, "demo_read_only", False))
+    operator_token = os.environ.get("FINVEX_OPERATOR_TOKEN", "")
     rate_limit = int(os.environ.get("FINVEX_RATE_LIMIT", "120" if read_only else "0") or 0)
     rate_window: dict[str, list[float]] = {}
     rate_lock = threading.Lock()
@@ -714,6 +715,11 @@ def make_server(gw: Gateway, host: str, port: int, out_dir: Path, root: "Path | 
                 data["read_only"] = read_only
                 return self._json(200, data)
             if method == "POST" and route == "demo/reset":
+                if read_only:
+                    supplied = self.headers.get("X-Operator-Token", "")
+                    if not operator_token or not hmac.compare_digest(supplied, operator_token):
+                        raise GatewayError("operator_required",
+                                           "Сброс read-only демо доступен только по токену оператора", 403)
                 reset = getattr(gw, "demo_reset", None)
                 if not callable(reset):
                     raise GatewayError("reset_unavailable", "Сброс доступен только в demo-live процессе", 409)

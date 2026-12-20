@@ -5,7 +5,7 @@ the `demo_csv` provider in `configs/providers.yaml`. Every row carries
 `synthetic=SYNTHETIC`. The values were generated for this repository with fixed seeds
 (`20261220`, `20261221`) and are not Yahoo Finance, exchange, broker or T-Bank Invest data.
 
-- **Source:** deterministic generator for the Finvex demo repository. The earlier 5a
+- **Source:** deterministic generator for the Finvex Sentinel repository. The earlier 5a
   experiment used a Yahoo Finance chart export for AAPL; it was removed because Yahoo
   Finance terms do not grant redistribution rights for a public repository. No third-party
   prices or volumes remain.

@@ -9,11 +9,11 @@ export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string) { super(message); }
 }
 
-export async function api<T>(path: string, init: { method?: string; body?: unknown; signal?: AbortSignal } = {}): Promise<T> {
+export async function api<T>(path: string, init: { method?: string; body?: unknown; signal?: AbortSignal; headers?: Record<string, string> } = {}): Promise<T> {
   const hasBody = init.body !== undefined;
   const res = await fetch(path, {
     method: init.method ?? 'GET',
-    headers: { 'X-Token': getToken(), ...(hasBody ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { 'X-Token': getToken(), ...(init.headers ?? {}), ...(hasBody ? { 'Content-Type': 'application/json' } : {}) },
     body: hasBody ? JSON.stringify(init.body) : undefined,
     signal: init.signal,
   });

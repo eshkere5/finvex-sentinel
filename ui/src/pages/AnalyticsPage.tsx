@@ -5,6 +5,7 @@ import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateBloc
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../components/ui/Table';
 import { AnalyticsOverview } from '../components/analytics/Overview';
 import { TsfmCache } from '../components/analytics/TsfmCache';
+import { DemoDataBadge } from '../components/ui/DemoDataBadge';
 
 const MONO = 'font-mono tabular-nums';
 
@@ -206,6 +207,10 @@ export default function AnalyticsPage() {
   if (tab === 'overview') {
     return (
       <div className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <DemoDataBadge />
+          <span className="text-xs text-muted">Новости и оценки — синтетические; TSFM — справочный кэш.</span>
+        </div>
         <div className="fx-seg" role="group" aria-label="Раздел аналитики">
           {([['overview', 'Оценки'], ['board', 'Борд заголовков'], ['sources', 'Источники'], ['pipeline', 'Конвейер']] as [Tab, string][]).map(([id, label]) => (
             <button key={id} type="button" data-analytics-tab={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>

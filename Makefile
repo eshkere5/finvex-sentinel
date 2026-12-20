@@ -1,4 +1,4 @@
-# Finvex demo: fallback launch and local checks without Docker.
+# Finvex Sentinel: fallback launch and local checks without Docker.
 VENV ?= .venv
 ifeq ($(OS),Windows_NT)
 VENV_PY := $(VENV)/Scripts/python.exe

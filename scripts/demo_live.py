@@ -23,6 +23,7 @@ import http.client
 import json
 import os
 import re
+import secrets
 import shutil
 import socket
 import sqlite3
@@ -461,7 +462,15 @@ def main() -> int:
 
     os.chdir(BACKEND)
     global _SCENARIO_PATH
-    tempdir = Path(tempfile.mkdtemp(prefix="finvex-live-5a-"))
+    operator_token = ""
+    operator_generated = False
+    if args.read_only:
+        operator_token = os.environ.get("FINVEX_OPERATOR_TOKEN", "")
+        if not operator_token:
+            operator_token = secrets.token_urlsafe(24)
+            os.environ["FINVEX_OPERATOR_TOKEN"] = operator_token
+            operator_generated = True
+    tempdir = Path(tempfile.mkdtemp(prefix="finvex-sentinel-"))
     _SCENARIO_PATH = tempdir / "scenario.json"
     _scenario_init(status="idle")
     stop_file = tempdir / "STOP"
@@ -507,12 +516,18 @@ def main() -> int:
 
         gw.demo_reset = reset_demo
         srv = make_server(gw, args.host, args.port, tempdir / "web_out", BACKEND)
-        threading.Thread(target=srv.serve_forever, daemon=True, name="finvex-demo-http").start()
+        threading.Thread(target=srv.serve_forever, daemon=True, name="finvex-sentinel-http").start()
         metadata["token"] = _token(args.port)
         (tempdir / "live.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
-        print("Finvex 5a live demo", flush=True)
+        print("Finvex Sentinel live demo", flush=True)
         print(f"URL: {metadata['url']}", flush=True)
         print(f"TOKEN: {metadata['token']}", flush=True)
+        if args.read_only:
+            if operator_generated:
+                print(f"OPERATOR_TOKEN: {operator_token}", flush=True)
+            else:
+                print("OPERATOR_TOKEN: задан через FINVEX_OPERATOR_TOKEN", flush=True)
+            print("Read-only: write-маршруты закрыты; сброс — только с X-Operator-Token.", flush=True)
         print(f"PID: {metadata['pid']}", flush=True)
         print(f"DB: {metadata['db']}", flush=True)
         print(f"STOP: создайте {stop_file} или нажмите Ctrl+C", flush=True)

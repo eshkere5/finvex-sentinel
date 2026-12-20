@@ -1,5 +1,9 @@
 FROM python:3.11-slim
 
+LABEL org.opencontainers.image.title="Finvex Sentinel" \
+      org.opencontainers.image.description="контроль AI-агентов в финансовых процессах" \
+      org.opencontainers.image.licenses="Apache-2.0"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     FINVEX_DEMO_HOST=0.0.0.0 \
@@ -7,7 +11,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml ./
+COPY pyproject.toml LICENSE NOTICE ./
 COPY backend ./backend
 COPY scripts/demo_live.py ./scripts/demo_live.py
 

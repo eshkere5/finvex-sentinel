@@ -1,6 +1,8 @@
-# Finvex Demo
+# Finvex Sentinel
 
-[![CI](https://github.com/OWNER/finvex-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/finvex-demo/actions/workflows/ci.yml)
+**контроль AI-агентов в финансовых процессах**
+
+[![CI](https://github.com/OWNER/finvex-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/finvex-sentinel/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-20+-339933?logo=nodejs&logoColor=white)
 
@@ -8,7 +10,7 @@
 деньги недопустимы в демонстрации, а «просто UI» не доказывает, что резерв, согласование,
 сверка, автостоп и журнал действительно связаны между собой.
 
-**Решение.** Finvex Demo — самодостаточный стенд контроля ИИ-агентов: шлюз решений, мандаты,
+**Решение.** Finvex Sentinel — самодостаточный стенд контроля ИИ-агентов: шлюз решений, мандаты,
 согласования, портфель и заявки, сверка, автостоп с latch, хэш-журналы и живой сценарий из
 восьми шагов. Всё исполнение идёт через `demo` или `real_fake` адаптеры, данные синтетические,
 рабочие деньги не двигаются.
@@ -71,8 +73,9 @@ docker compose up
 `0.0.0.0`, но наружу compose публикует только `127.0.0.1:8780`.
 
 Остановка: `docker compose down`. Для read-only хостинга используйте
-`.env.hosting.example`: `DEMO_READ_ONLY=1`, кнопка сброса остаётся доступной, остальные
-write-маршруты API закрыты.
+`.env.hosting.example`: `DEMO_READ_ONLY=1`, остальные write-маршруты API закрыты.
+Сброс при этом требует токен оператора в заголовке `X-Operator-Token`; задайте его
+через `FINVEX_OPERATOR_TOKEN`. Без токена `POST /api/demo/reset` возвращает 403.
 
 ### Без Docker
 
@@ -111,6 +114,19 @@ python scripts/demo_live.py --read-only
 Сценарий идёт в том же demo-live процессе, что и сервер. Остановка — файл `STOP` в каталоге
 временной БД (путь печатается при старте) или `Ctrl+C`.
 
+## Что показано и где проверить
+
+| Что показано | Файлы и тесты | Где в UI |
+|---|---|---|
+| Три актива и синтетические данные | [universe.yaml](backend/configs/universe.yaml), [README данных](backend/finvex/data/offline_candles/README.md), [test_stage5a_runtime.py](backend/tests/test_stage5a_runtime.py) | «Терминал», «Сценарий» |
+| Резерв, частичное исполнение, unknown и сверка | [test_stage5a_runtime.py](backend/tests/test_stage5a_runtime.py), [test_stage5_reconcile.py](backend/tests/test_stage5_reconcile.py) | «Сценарий», «Контур исполнения», «Согласования» |
+| Порог согласования и оператор | [test_stage5_step4.py](backend/tests/test_stage5_step4.py) | «Согласования» |
+| Автостоп, latch и сброс | [test_stage5_autostop.py](backend/tests/test_stage5_autostop.py), [test_stage5a_restart.py](backend/tests/test_stage5a_restart.py) | «Контур исполнения», «Правила» |
+| Вне сессии и stop-all | [test_stage5a_runtime.py](backend/tests/test_stage5a_runtime.py), [test_stage5_stop_all.py](backend/tests/test_stage5_stop_all.py) | «Сценарий», «Журнал и аудит» |
+| Хэш-журнал и порча копии | [test_stage5_autostop.py](backend/tests/test_stage5_autostop.py), [test_stage5a_restart.py](backend/tests/test_stage5a_restart.py) | «Журнал и аудит» |
+| TSFM-кэш q10/q90 и статус «недоступна» | [tsfm_demo.json](backend/configs/tsfm_demo.json), [test_demo_repo.py](backend/tests/test_demo_repo.py), [TSFM.md](docs/TSFM.md) | «Аналитика» |
+| Деньги не двигаются, read-only, reset | [SECURITY.md](docs/SECURITY.md), [factory.py](backend/finvex/gateway/factory.py), [test_demo_repo.py](backend/tests/test_demo_repo.py) | «Сценарий», верхний статус |
+
 ## Данные и TSFM
 
 - `backend/finvex/data/offline_candles/*.csv` — синтетические дневные ряды с колонкой
@@ -142,4 +158,13 @@ python scripts/demo_live.py --read-only
 - [docs/JURY.md](docs/JURY.md) — таблица «критерий — что показано — где проверить»
 - [docs/PITCH.md](docs/PITCH.md)
 - [docs/STORAGE.md](docs/STORAGE.md)
+- [docs/PUBLISH.md](docs/PUBLISH.md) — публикация без выполнения
 - [README.en.md](README.en.md)
+
+## Лицензия
+
+Код Finvex Sentinel распространяется по **Apache License 2.0**; текст — в
+[LICENSE](LICENSE), обязательные уведомления — в [NOTICE](NOTICE). Сторонние компоненты
+перечислены в [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md): Kronos-исходник
+включён с лицензией MIT, веса модели в репозиторий не входят. Синтетические CSV
+(`AAPL`, `BTCUSDT`, `SBER`) выпущены под CC0-1.0, как указано в их README.

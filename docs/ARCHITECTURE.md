@@ -1,4 +1,4 @@
-# Архитектура Finvex Demo
+# Архитектура Finvex Sentinel
 
 ## Поток
 
@@ -72,7 +72,8 @@ React/Vite UI раздаётся из committed static. Страница **«С�
 `GET /api/scenario`: список шагов, итог, `verdict_id`/`ledger_hash` и ссылки в журнал.
 Кнопка сброса вызывает `POST /api/demo/reset`: demo-live процесс пересоздаёт временную БД,
 runtime и сценарий, не перезапуская HTTP-сервер. В read-only режиме все write-маршруты,
-кроме сброса, возвращают 403; API ограничен rate-limit.
+кроме сброса, возвращают 403; сам сброс дополнительно требует `X-Operator-Token`
+(значение из `FINVEX_OPERATOR_TOKEN`). API ограничен rate-limit.
 
 ## Наблюдаемость
 

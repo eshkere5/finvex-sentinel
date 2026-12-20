@@ -13,13 +13,13 @@ const SUGGESTIONS: { id: string; title: string; text: string; icon: IconName }[]
   { id: 'facts', title: 'Проверить факты', icon: 'shield',
     text: 'Проверь факты по SBER: цена, изменение за день, RSI и волатильность. Скажи, чему можно верить.' },
   { id: 'sandbox', title: 'Прогнать в песочнице', icon: 'play',
-    text: 'Прогони GAZP через песочницу Finvex в режиме analyst и покажи вердикт с причинами.' },
+    text: 'Прогони GAZP через песочницу Finvex Sentinel в режиме analyst и покажи вердикт с причинами.' },
   { id: 'system', title: 'Состояние системы', icon: 'modules',
-    text: 'Покажи состояние Finvex: включённые модули, агентов и последние вердикты.' },
+    text: 'Покажи состояние Finvex Sentinel: включённые модули, агентов и последние вердикты.' },
 ];
 
 const TOOL_META: Record<string, { label: string; icon: IconName }> = {
-  finvex_snapshot: { label: 'Состояние Finvex', icon: 'modules' },
+  finvex_snapshot: { label: 'Состояние Finvex Sentinel', icon: 'modules' },
   finvex_simulate: { label: 'Песочница', icon: 'play' },
   finvex_verify: { label: 'Проверка фактов', icon: 'shield' },
 };
@@ -136,7 +136,7 @@ export default function ChatTab() {
 
   const token = encodeURIComponent(getToken());
   const chosen = (agents.data?.items ?? []).find(a => a.id === form.agent);
-  const partner = chosen ? chosen.name : 'Аналитик Finvex';
+  const partner = chosen ? chosen.name : 'Аналитик Finvex Sentinel';
   const online = !!state.data?.chat && !chosen;
   const unavailable = state.data && !state.data.chat ? `Чат недоступен: ${state.data.chat_note || 'не настроен'}.` : null;
   const needKey = state.data && state.data.chat && !state.data.llm.has_key && !form.agent;
@@ -154,7 +154,7 @@ export default function ChatTab() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="truncate text-sm font-semibold text-ink">{partner}</h2>
-                {!chosen ? <span className="rounded-sm border border-line px-1.5 py-0.5 text-[10px] text-faint">{state.data?.demo ? 'демо' : 'Finvex'}</span> : null}
+                {!chosen ? <span className="rounded-sm border border-line px-1.5 py-0.5 text-[10px] text-faint">{state.data?.demo ? 'демо' : 'Finvex Sentinel'}</span> : null}
               </div>
               <p className="truncate text-xs text-muted">
                 {chosen ? `Агент · ${chosen.kind}` : online ? 'Подключён к системе · песочница и проверка фактов' : 'Подключение к аналитику недоступно'}
@@ -205,9 +205,9 @@ export default function ChatTab() {
                       </div>
                       <div className="min-w-0">
                         <div className="mb-1 flex items-center gap-2 text-[11px] text-faint">
-                          <span className="font-medium text-muted">{m.via === 'agent' ? 'Агент' : 'Аналитик Finvex'}</span>
+                          <span className="font-medium text-muted">{m.via === 'agent' ? 'Агент' : 'Аналитик Finvex Sentinel'}</span>
                           <span>·</span>
-                          <span>{m.via === 'agent' ? 'внешний ответ' : 'Finvex'}</span>
+                          <span>{m.via === 'agent' ? 'внешний ответ' : 'Finvex Sentinel'}</span>
                         </div>
                         <div className="rounded-lg rounded-tl-sm border border-line bg-raised px-4 py-3 text-sm leading-relaxed text-ink">
                           <p className="whitespace-pre-wrap break-words">{m.text}</p>
@@ -319,14 +319,14 @@ export default function ChatTab() {
           <label className="block">
             <span className="mb-1 block text-xs font-semibold text-ink">Собеседник</span>
             <Select value={form.agent} onChange={e => patch({ agent: e.target.value })} disabled={busy}>
-              <option value="">Аналитик Finvex</option>
+              <option value="">Аналитик Finvex Sentinel</option>
               {(agents.data?.items ?? []).filter(a => !a.revoked).map(a => (
                 <option key={a.id} value={a.id}>{a.name} ({a.kind})</option>
               ))}
             </Select>
           </label>
           <p className="mt-2 text-[11px] leading-relaxed text-muted">
-            Агент-нейросеть отвечает сам; остальные обсуждения ведёт аналитик Finvex. Выбор действует со следующего сообщения.
+            Агент-нейросеть отвечает сам; остальные обсуждения ведёт аналитик Finvex Sentinel. Выбор действует со следующего сообщения.
           </p>
           {agents.error && !agents.data ? <p className="mt-2 text-xs text-revise">▲ Список агентов не загружен: {agents.error}</p> : null}
         </section>

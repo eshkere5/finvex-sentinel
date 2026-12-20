@@ -17,6 +17,7 @@ import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateBloc
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../components/ui/Table';
 import { countByDecision, worstDecision } from '../components/terminal/markerModel';
 import { DECISION_COLOR, DECISION_LABEL, DECISION_TEXT_COLOR, STALE_AFTER_MIN, fmtAge, fmtNum, priceDigits } from '../lib/theme';
+import { DemoDataBadge } from '../components/ui/DemoDataBadge';
 import type { AssetRange, ChartMode, DecisionKind, StreamStatus } from '../types/terminal';
 
 const RANGES: AssetRange[] = ['1d', '1w', '1m', '3m', '1y'];
@@ -123,6 +124,10 @@ export default function TerminalPage() {
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <DemoDataBadge />
+        <span className="text-xs text-muted">Свечи и цены — синтетические; реальный брокер не подключён.</span>
+      </div>
       <section aria-label="Инструмент" className="flex flex-wrap items-end gap-x-6 gap-y-4">
         <form onSubmit={onSymSubmit} className="flex items-end gap-2">
           <label className="block text-xs text-muted">

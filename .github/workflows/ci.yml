@@ -1,4 +1,4 @@
-name: CI
+name: Finvex Sentinel CI
 
 on:
   push:
@@ -117,7 +117,7 @@ jobs:
             --log-opts="--all --diff-merges=first-parent" --exit-code 1
       - name: Scan current tracked tree
         run: |
-          tmp="$RUNNER_TEMP/finvex-demo-tree"
+          tmp="$RUNNER_TEMP/finvex-sentinel-tree"
           rm -rf "$tmp"
           mkdir -p "$tmp"
           git archive --format=tar HEAD | tar -x -C "$tmp"

@@ -1,6 +1,8 @@
-# Finvex Demo (English summary)
+# Finvex Sentinel (English summary)
 
-[![CI](https://github.com/OWNER/finvex-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/finvex-demo/actions/workflows/ci.yml)
+**control of AI agents in financial workflows**
+
+[![CI](https://github.com/OWNER/finvex-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/finvex-sentinel/actions/workflows/ci.yml)
 
 **Problem:** an agentic trading workflow is hard to demonstrate safely without real brokers,
 keys or money. A static UI also does not prove that reservations, approvals, reconciliation,
@@ -71,3 +73,6 @@ not a production security perimeter.
 
 Full details: [README.md](README.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 [docs/SECURITY.md](docs/SECURITY.md), [docs/TSFM.md](docs/TSFM.md).
+
+License: Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)); Kronos source is MIT and model
+weights are not included. Synthetic candle data is CC0-1.0.

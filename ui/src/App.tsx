@@ -31,7 +31,7 @@ const PAGES: Record<Section, { label: string; navLabel: string; description: str
   approvals: { label: 'Согласования', navLabel: 'Согласования', description: 'Задачи, которым нужно решение оператора перед отправкой заявки.', Page: ApprovalsPage },
   runtime: { label: 'Контур исполнения', navLabel: 'Контур', description: 'Резервы, сверка, автостоп и остановка всех агентов без реального брокера.', Page: RuntimePage },
   scenario: { label: 'Сценарий', navLabel: 'Сценарий', description: 'Восемь шагов живого демо и ссылки на записи журнала.', Page: ScenarioPage },
-  lab: { label: 'Аналитик', navLabel: 'Аналитик', description: 'Диалог с аналитиком Finvex: рынок, песочница и проверка фактов.', Page: LabPage },
+  lab: { label: 'Аналитик', navLabel: 'Аналитик', description: 'Диалог с аналитиком Finvex Sentinel: рынок, песочница и проверка фактов.', Page: LabPage },
   analytics: { label: 'Аналитика', navLabel: 'Аналитика', description: 'Тон новостей по бумагам, TSFM и конвейер оценок для правил.', Page: AnalyticsPage },
   rules: { label: 'Правила', navLabel: 'Правила', description: 'Пороги защитного слоя и срабатывания проверок.', Page: RulesPage },
   modules: { label: 'Модули', navLabel: 'Модули', description: 'Состав модулей, зависимости и телеметрия вызовов.', Page: ModulesPage },
@@ -98,9 +98,9 @@ export default function App() {
   const { Page, label, description } = PAGES[current];
 
   useEffect(() => {
-    document.title = `${label} — Finvex`;
+    document.title = `${label} — Finvex Sentinel`;
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', `${description} Finvex — контроль ИИ-агентов в финансовых workflow.`);
+    if (meta) meta.setAttribute('content', `${description} Finvex Sentinel — контроль AI-агентов в финансовых процессах.`);
   }, [label, description]);
 
   const groups: SidebarGroup[] = NAV_GROUP.map(group => ({

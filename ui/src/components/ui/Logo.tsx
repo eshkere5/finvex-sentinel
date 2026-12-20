@@ -9,7 +9,7 @@ export function Logo({ className }: { className?: string }) {
         <rect x="14" y="4" width="3.5" height="12" stroke="currentColor" strokeWidth="1.25" />
         <path d="M6 8h2.25M11.75 12h2.25" stroke="currentColor" strokeWidth="1.25" />
       </svg>
-      <span className="font-display text-[17px] font-semibold tracking-[-0.02em] text-ink">Finvex</span>
+      <span className="font-display text-[15px] font-semibold tracking-[-0.02em] text-ink">Finvex Sentinel</span>
     </span>
   );
 }

@@ -1,4 +1,4 @@
-"""Safety and demo-only routes for the standalone finvex-demo export."""
+"""Safety and demo-only routes for the standalone finvex-sentinel export."""
 from __future__ import annotations
 
 import http.client
@@ -16,9 +16,11 @@ from finvex.web.server import make_server
 BACKEND = Path(__file__).resolve().parents[1]
 
 
-def _request(port: int, method: str, path: str, token: str = "", body: dict | None = None):
+def _request(port: int, method: str, path: str, token: str = "", body: dict | None = None,
+             extra_headers: dict | None = None):
     conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
     headers = {"X-Token": token} if token else {}
+    headers.update(extra_headers or {})
     if body is not None:
         headers["Content-Type"] = "application/json"
         body = json.dumps(body)
@@ -47,7 +49,8 @@ def test_factory_never_wires_real_execution(tmp_path):
             gw.db.close()
 
 
-def test_demo_server_is_read_only_and_exposes_cached_tsfm(tmp_path):
+def test_demo_server_is_read_only_and_exposes_cached_tsfm(tmp_path, monkeypatch):
+    monkeypatch.setenv("FINVEX_OPERATOR_TOKEN", "test-operator-secret")
     gw = Gateway(tmp_path / "data", StaticPriceSource(), PaperPortfolio(1_000_000, {}))
     gw.demo = True
     gw.demo_read_only = True
@@ -72,6 +75,12 @@ def test_demo_server_is_read_only_and_exposes_cached_tsfm(tmp_path):
         code, _ = _request(port, "PUT", "/api/rules", token, {"rules": {}})
         assert code == 403
         code, _ = _request(port, "POST", "/api/demo/reset", token)
+        assert code == 403
+        code, _ = _request(port, "POST", "/api/demo/reset", token,
+                           extra_headers={"X-Operator-Token": "wrong-token"})
+        assert code == 403
+        code, _ = _request(port, "POST", "/api/demo/reset", token,
+                           extra_headers={"X-Operator-Token": "test-operator-secret"})
         assert code == 409
     finally:
         server.shutdown()

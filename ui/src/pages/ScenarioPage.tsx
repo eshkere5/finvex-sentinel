@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api, useApi } from '../lib/api';
 import { Button } from '../components/ui/Button';
+import { DemoDataBadge } from '../components/ui/DemoDataBadge';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateBlock';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../components/ui/Table';
 
@@ -53,11 +54,17 @@ export default function ScenarioPage() {
   const data = scenario.data;
 
   const reset = async () => {
+    let headers: Record<string, string> | undefined;
+    if (data?.read_only) {
+      const operator = window.prompt('Введите токен оператора для сброса read-only демо:');
+      if (!operator) { setNotice('Сброс отменён: нужен токен оператора'); return; }
+      headers = { 'X-Operator-Token': operator };
+    }
     if (!window.confirm('Сбросить демо-состояние? Сценарий и журнал будут созданы заново.')) return;
     setBusy(true);
     setNotice('');
     try {
-      await api('/api/demo/reset', { method: 'POST' });
+      await api('/api/demo/reset', { method: 'POST', headers });
       setNotice('Демо-состояние сброшено. Данные восстановлены из начального состояния.');
       scenario.reload();
     } catch (error) {
@@ -79,6 +86,7 @@ export default function ScenarioPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <DemoDataBadge />
           <span className="rounded-sm border border-line px-2 py-1 text-xs text-muted">
             {data?.read_only ? 'только чтение' : 'демо-режим'}
           </span>

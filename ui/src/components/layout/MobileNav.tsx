@@ -20,7 +20,7 @@ export function MobileNav({ groups, settings, current }: { groups: SidebarGroup[
   return (
     <header className="sticky top-0 z-nav border-b border-line bg-canvas md:hidden">
       <div className="flex h-12 items-center justify-between px-4">
-        <a href="#terminal" aria-label="Finvex, на главную" className="focus-visible:outline-offset-2">
+        <a href="#terminal" aria-label="Finvex Sentinel, на главную" className="focus-visible:outline-offset-2">
           <Logo />
         </a>
         <a

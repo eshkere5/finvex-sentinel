@@ -36,7 +36,7 @@ export function TsfmCache() {
     <section aria-labelledby="tsfm-cache-h" className="border border-line bg-card p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 id="tsfm-cache-h" className="text-sm font-semibold text-ink">Кэшированные прогнозы TSFM</h3>
-        <span className="text-xs text-muted">справочно · не торговый сигнал</span>
+        <span className="text-xs text-muted">кэш прогноза, не торговый сигнал</span>
       </div>
       <p className="mt-1 text-xs text-muted">
         Модель и веса не запускаются; показан готовый демо-кэш с q10/q90, временем выпуска и версией модели.

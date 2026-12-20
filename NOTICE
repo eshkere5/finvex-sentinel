@@ -1,0 +1,22 @@
+Finvex Sentinel
+Copyright 2026 Finvex Sentinel contributors
+
+This product includes software developed by the Finvex Sentinel contributors and
+distributed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party components:
+
+Kronos inference source
+  Upstream: https://github.com/shiyu-coder/Kronos
+  The vendored source is under backend/finvex/analysis/kronos/_vendor/ and is
+  licensed under the MIT License (see the LICENSE file beside it and
+  UPSTREAM.json for provenance). Model weights are not included in this
+  repository or container.
+
+Runtime Python dependencies include numpy, pandas, httpx, PyYAML, openai,
+feedparser and requests. React UI dependencies include react, react-dom,
+echarts, lightweight-charts and zustand. Their respective licenses and notices
+are provided by the upstream packages and lockfiles.
+
+Synthetic candle files under backend/finvex/data/offline_candles/ are CC0-1.0
+and contain no third-party market data. See the README in that directory.
