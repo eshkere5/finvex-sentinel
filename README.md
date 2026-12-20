@@ -2,7 +2,7 @@
 
 **контроль AI-агентов в финансовых процессах**
 
-[![CI](https://github.com/OWNER/finvex-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/finvex-sentinel/actions/workflows/ci.yml)
+[![CI](https://github.com/eshkere5/finvex-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/eshkere5/finvex-sentinel/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-20+-339933?logo=nodejs&logoColor=white)
 
@@ -15,8 +15,7 @@
 восьми шагов. Всё исполнение идёт через `demo` или `real_fake` адаптеры, данные синтетические,
 рабочие деньги не двигаются.
 
-Бейдж CI использует placeholder `OWNER`; после публикации его нужно заменить на владельца
-репозитория.
+Бейдж CI ведёт на Actions репозитория `eshkere5/finvex-sentinel`.
 
 ## Архитектура
 

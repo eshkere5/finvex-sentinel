@@ -2,7 +2,7 @@
 
 **control of AI agents in financial workflows**
 
-[![CI](https://github.com/OWNER/finvex-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/finvex-sentinel/actions/workflows/ci.yml)
+[![CI](https://github.com/eshkere5/finvex-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/eshkere5/finvex-sentinel/actions/workflows/ci.yml)
 
 **Problem:** an agentic trading workflow is hard to demonstrate safely without real brokers,
 keys or money. A static UI also does not prove that reservations, approvals, reconciliation,
