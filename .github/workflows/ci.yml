@@ -52,6 +52,7 @@ jobs:
           if [ -n "$(git status --porcelain -- ../backend/finvex/web/static)" ]; then
             echo "Собранный UI не совпадает с закоммиченным backend/finvex/web/static:"
             git status --short -- ../backend/finvex/web/static
+            git diff -- ../backend/finvex/web/static/index.html
             exit 1
           fi
       - name: Chart builders
