@@ -7,6 +7,7 @@
 # Копирует dist/assets в finvex/web/static/assets и ставит dist/index.html
 # на место finvex/web/static/index.html. Повторный запуск безопасен.
 import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -49,8 +50,10 @@ def main() -> None:
     if (static / "assets").exists():
         shutil.rmtree(static / "assets")
     shutil.copytree(dist / "assets", static / "assets")
-    # Нормализуем EOL, чтобы Windows-сборка не давала ложный diff в CI.
+    # Нормализуем EOL и пустые строки перед </body>, чтобы Windows-сборка не
+    # давала ложный diff в CI из-за удалённого <script> и разного поведения Vite.
     index = (dist / "index.html").read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    index = re.sub(r"\n+</body>", "\n</body>", index)
     with (static / "index.html").open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(index)
     print("готово: перезапустите Finvex и откройте интерфейс.")

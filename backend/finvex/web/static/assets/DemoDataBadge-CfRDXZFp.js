@@ -1,0 +1,1 @@
+import{j as r}from"./echarts-wrapper-Bnux8Lrz.js";import{f as s}from"./index-Cq__84Qm.js";function n({className:e}){return r.jsx("span",{className:s("inline-flex items-center rounded-sm border border-revise/40 bg-revise/10 px-2 py-1 text-xs text-revise",e),children:"демо-данные / синтетика"})}export{n as D};

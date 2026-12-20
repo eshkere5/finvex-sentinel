@@ -1,1 +1,0 @@
-import{r as s}from"./echarts-wrapper-BHCQhdhG.js";function i(e){const a=()=>typeof window<"u"&&window.matchMedia(e).matches,[c,o]=s.useState(a);return s.useEffect(()=>{const t=window.matchMedia(e),n=()=>o(t.matches);return n(),t.addEventListener("change",n),()=>t.removeEventListener("change",n)},[e]),c}export{i as u};
