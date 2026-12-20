@@ -116,6 +116,13 @@ python scripts/demo_live.py --read-only
 
 ## Что показано и где проверить
 
+Экраны: [Сценарий](docs/screenshots/01-scenario.png),
+[Контур исполнения](docs/screenshots/02-runtime.png),
+[Согласования](docs/screenshots/03-approvals.png),
+[Журнал и аудит](docs/screenshots/04-journal.png),
+[Аналитика и TSFM](docs/screenshots/05-analytics-tsfm.png),
+[Терминал](docs/screenshots/06-terminal.png).
+
 | Что показано | Файлы и тесты | Где в UI |
 |---|---|---|
 | Три актива и синтетические данные | [universe.yaml](backend/configs/universe.yaml), [README данных](backend/finvex/data/offline_candles/README.md), [test_stage5a_runtime.py](backend/tests/test_stage5a_runtime.py) | «Терминал», «Сценарий» |
