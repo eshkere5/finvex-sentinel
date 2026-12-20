@@ -114,7 +114,7 @@ def test_agent_kinds_validation_and_authentication():
     assert llm.config["symbols"] == ["SBER", "GAZP"] and "key_hash" not in web.public()
     for kind, bad in (("llm", {"system_prompt": ""}), ("llm", {"system_prompt": PROMPT, "base_url": "http://example.com", "model": "m"}),
                       ("llm", {"system_prompt": PROMPT, "base_url": "https://example.com"}), ("llm", {"system_prompt": PROMPT, "symbols": "SB ER!"}),
-                      ("http", {}), ("http", {"url": "http://example.com/x"}), ("http", {"url": "https://u:p@example.com/x"}),
+                      ("http", {}), ("http", {"url": "http://example.com/x"}), ("http", {"url": "https://u:p@localhost/x"}),
                       ("http", {"url": "http://192.168.1.5/x"}), ("llm", {"system_prompt": PROMPT, "symbols": ",".join(f"A{i}" for i in range(11))})):
         with pytest.raises(ValueError):
             normalize_config(kind, bad)

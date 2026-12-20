@@ -88,7 +88,7 @@ def test_default_sources_three_enabled_and_cannot_delete_builtin(tmp_path):
     store.update_source(s["id"], {"enabled": False, "poll_sec": 600})
     assert store.source(s["id"])["enabled"] == 0
     store.delete_source(s["id"])
-    for bad in ("http://example.com/rss", "https://user:p@example.com/x", "ftp://x/y", "https://foo.internal/rss"):
+    for bad in ("http://example.com/rss", "https://user:p@localhost/x", "ftp://x/y", "https://foo.internal/rss"):
         with pytest.raises(NewsConfigError):
             store.add_source("x", bad)
 

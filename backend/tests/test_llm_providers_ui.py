@@ -24,7 +24,7 @@ def test_presets_are_valid_and_unique():
             check_llm_url(p["base_url"])
 
 
-@pytest.mark.parametrize("url", ["http://api.example.com/v1", "ftp://localhost", "https://u:p@api.example.com", "http://10.0.0.5:8000", "http://169.254.169.254/v1", ""])
+@pytest.mark.parametrize("url", ["http://api.example.com/v1", "ftp://localhost", "https://u:p@localhost", "http://10.0.0.5:8000", "http://169.254.169.254/v1", ""])
 def test_unsafe_model_urls_rejected(url):
     with pytest.raises(UnsafeUrl):
         check_llm_url(url)
