@@ -1,0 +1,17 @@
+# Демо-шлюз: реальное исполнение выключено безусловно, порты 8765/8771 не используются.
+data_dir: data/gateway
+host: 127.0.0.1
+port: 8780
+portfolio:
+  cash: 1000000
+  positions: {}
+execution:
+  enabled: false              # демо-репозиторий игнорирует это поле и всегда держит false
+stage5:
+  enabled: true
+  reservation_ttl_s: 300
+  autostop_interval_s: 3600
+  reconcile_interval_s: 3600
+  snapshot_max_age_s: 120
+  cash: 1000000
+  auto_fill: false           # demo/real-fake исполнение моделируется сценарием

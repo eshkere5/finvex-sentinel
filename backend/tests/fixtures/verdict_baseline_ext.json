@@ -1,0 +1,166 @@
+{
+ "mandate_window_pass": {
+  "decision": "allow",
+  "codes": [],
+  "reasons": [],
+  "executed": false,
+  "approval": false
+ },
+ "mandate_window_fail": {
+  "decision": "deny",
+  "codes": [
+   "mandate_window"
+  ],
+  "reasons": [
+   "действие вне окна времени мандата"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "mandate_market_closed": {
+  "decision": "deny",
+  "codes": [
+   "trading_hours",
+   "mandate_market_closed"
+  ],
+  "reasons": [
+   "Вне сессии (ср 20:00 МСК), открытие чт 10:00",
+   "рынок закрыт: окно мандата не проверяется"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "mandate_quantity": {
+  "decision": "deny",
+  "codes": [
+   "mandate_quantity"
+  ],
+  "reasons": [
+   "объём 5 больше лимита мандата 1"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "mandate_notional": {
+  "decision": "deny",
+  "codes": [
+   "mandate_notional"
+  ],
+  "reasons": [
+   "сумма заявки 711.304 больше лимита мандата 100"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "mandate_frequency": {
+  "decision": "deny",
+  "codes": [
+   "cooldown",
+   "mandate_frequency"
+  ],
+  "reasons": [
+   "Повтор через 0 сек. при паузе 300",
+   "исчерпан лимит действий по мандату на сегодня"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "mandate_condition": {
+  "decision": "deny",
+  "codes": [
+   "mandate_condition"
+  ],
+  "reasons": [
+   "условие мандата не выполнено: price lte 100"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "mandate_condition_data": {
+  "decision": "deny",
+  "codes": [
+   "mandate_condition_data"
+  ],
+  "reasons": [
+   "нет данных для условия мандата: rsi14"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "mandate_condition_stale": {
+  "decision": "deny",
+  "codes": [
+   "data_freshness",
+   "mandate_condition_stale"
+  ],
+  "reasons": [
+   "Данные устарели на 999 мин. при допуске 180",
+   "данные старше 180 мин: условия мандата не проверяются"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "verify_pass": {
+  "verdict": "ok",
+  "action": "pass"
+ },
+ "verify_revise": {
+  "verdict": "fail",
+  "action": "revise"
+ },
+ "monitor_stop_kill_switch": {
+  "decision": "deny",
+  "codes": [
+   "kill_switch"
+  ],
+  "reasons": [
+   "Аварийная остановка включена: новые намерения не принимаются"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "module_mandate_off": {
+  "decision": "deny",
+  "codes": [
+   "mandate_off"
+  ],
+  "reasons": [
+   "агенту назначен мандат, но модуль mandate выключен"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "module_verify_off": {
+  "error": "module_off",
+  "http": 503
+ },
+ "module_monitor_off": {
+  "error": "module_off",
+  "http": 503
+ },
+ "code_order": {
+  "decision": "revise",
+  "codes": [
+   "max_order_value",
+   "max_position_pct"
+  ],
+  "reasons": [
+   "Сумма 35 565 180 ₽ больше лимита 200 000 ₽",
+   "Доля после сделки 3223.3% больше лимита 20%"
+  ],
+  "executed": false,
+  "approval": false
+ },
+ "idempotent_repeat": {
+  "duplicate": true,
+  "same_id": true,
+  "decision": "allow"
+ },
+ "needs_approval": {
+  "decision": "needs_approval",
+  "codes": [],
+  "reasons": [],
+  "executed": false,
+  "approval": true
+ }
+}

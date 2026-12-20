@@ -1,0 +1,74 @@
+# Демо-универсум: три актива на синтетических CSV, только demo/real-fake адаптеры.
+version: 1
+markets:
+  crypto:
+    provider: demo_csv
+    resolver: csv
+  ru:
+    provider: demo_csv
+    resolver: csv
+  foreign:
+    provider: demo_csv
+    resolver: csv
+default_market: ru
+assets:
+  - symbol: BTCUSDT
+    market: crypto
+    venue: DEMO
+    name: "Bitcoin / USDT (SYNTHETIC)"
+    provider: demo_csv
+    adapter: real_fake
+    account_id: "paper:crypto:BTCUSDT"
+    currency: USDT
+    timezone: UTC
+    tick_size: "0.1"
+    lot_size: "0.001"
+    reference_price: "95000"
+    calendar: 24h
+    session:
+      calendar: 24h
+      timezone: UTC
+      open: "00:00"
+      close: "23:59"
+      weekdays: [0, 1, 2, 3, 4, 5, 6]
+    news_terms: ["Bitcoin", "BTC"]
+  - symbol: SBER
+    market: ru
+    venue: DEMO
+    name: "Сбербанк (SYNTHETIC)"
+    provider: demo_csv
+    adapter: real_fake
+    account_id: "paper:ru:SBER"
+    currency: RUB
+    timezone: Europe/Moscow
+    tick_size: "0.01"
+    lot_size: "10"
+    reference_price: "300"
+    calendar: moex
+    session:
+      calendar: moex
+      timezone: Europe/Moscow
+      open: "10:00"
+      close: "18:40"
+      weekdays: [0, 1, 2, 3, 4]
+    news_terms: ["Сбербанк", "Сбер"]
+  - symbol: AAPL
+    market: foreign
+    venue: DEMO
+    name: "Apple Inc. (SYNTHETIC)"
+    provider: demo_csv
+    adapter: real_fake
+    account_id: "paper:foreign:AAPL"
+    currency: USD
+    timezone: America/New_York
+    tick_size: "0.01"
+    lot_size: "1"
+    reference_price: "250"
+    calendar: us
+    session:
+      calendar: us
+      timezone: America/New_York
+      open: "09:30"
+      close: "16:00"
+      weekdays: [0, 1, 2, 3, 4]
+    news_terms: ["Apple", "AAPL"]

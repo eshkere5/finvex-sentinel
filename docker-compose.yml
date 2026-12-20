@@ -1,0 +1,18 @@
+services:
+  demo:
+    build: .
+    image: finvex-demo:local
+    ports:
+      - "${DEMO_BIND:-127.0.0.1}:${DEMO_PORT:-8780}:8780"
+    environment:
+      FINVEX_DEMO_HOST: "0.0.0.0"
+      FINVEX_DEMO_PORT: "8780"
+      FINVEX_DEMO_ADAPTER: "${DEMO_ADAPTER:-real_fake}"
+      FINVEX_DEMO_PAUSE: "${DEMO_PAUSE:-4}"
+      FINVEX_DEMO_READ_ONLY: "${DEMO_READ_ONLY:-0}"
+      FINVEX_DEMO_SERVE_ONLY: "${DEMO_SERVE_ONLY:-0}"
+      FINVEX_RATE_LIMIT: "${FINVEX_RATE_LIMIT:-120}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m
+    restart: unless-stopped

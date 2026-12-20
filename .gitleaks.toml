@@ -1,0 +1,4 @@
+title = "Finvex monorepo"
+
+[extend]
+useDefault = true

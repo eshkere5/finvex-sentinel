@@ -1,0 +1,108 @@
+[importlinter]
+root_package = finvex
+include_external_packages = False
+
+[importlinter:contract:layers]
+name = Слои: web -> gateway -> modules -> storage -> core -> utils
+type = layers
+containers =
+    finvex
+layers =
+    web
+    gateway
+    modules
+    storage
+    core
+    utils
+exhaustive = True
+exhaustive_ignores =
+    analysis
+    decision
+    execution
+    engine
+    venues
+    data
+    feeds
+    app
+    __main__
+    market_agent
+    market_analysis
+    market_stats
+    tsfm
+    runtime
+
+[importlinter:contract:guard-no-modules]
+name = guard не импортирует модули шлюза напрямую
+type = forbidden
+source_modules =
+    finvex.gateway.gateway
+    finvex.gateway.rules
+    finvex.gateway.check_rules
+    finvex.gateway.check_loader
+forbidden_modules =
+    finvex.gateway.mandates
+    finvex.gateway.approvals
+    finvex.gateway.verify
+    finvex.gateway.monitor
+    finvex.gateway.ledger
+    finvex.gateway.comply
+    finvex.gateway.report
+    finvex.gateway.audit
+allow_indirect_imports = True
+
+[importlinter:contract:comply-no-guard]
+name = comply не импортирует guard
+type = forbidden
+source_modules =
+    finvex.gateway.comply
+    finvex.gateway.report
+    finvex.gateway.audit
+forbidden_modules =
+    finvex.gateway.gateway
+    finvex.gateway.rules
+    finvex.gateway.mandates
+    finvex.gateway.approvals
+    finvex.gateway.verify
+    finvex.gateway.monitor
+    finvex.gateway.comply
+allow_indirect_imports = True
+
+[importlinter:contract:execution-gateway]
+name = execution использует из gateway только approvals и корень композиции
+type = forbidden
+source_modules =
+    finvex.execution
+forbidden_modules =
+    finvex.gateway
+allowed_imports =
+    finvex.execution -> finvex.gateway.approvals
+    finvex.execution -> finvex.gateway.composition
+allow_indirect_imports = True
+
+[importlinter:contract:web-analysis-no-execution]
+name = web и analysis не импортируют execution
+type = forbidden
+source_modules =
+    finvex.web
+    finvex.analysis
+forbidden_modules =
+    finvex.execution
+
+[importlinter:contract:composition-root]
+name = composition/services/ports_impl/factory только из точек входа
+type = forbidden
+source_modules =
+    finvex
+forbidden_modules =
+    finvex.gateway.composition
+    finvex.gateway.services
+    finvex.gateway.ports_impl
+    finvex.gateway.factory
+allowed_imports =
+    finvex.gateway.__init__ -> finvex.gateway.composition
+    finvex.gateway -> finvex.gateway.composition
+    finvex.gateway.composition -> finvex.gateway.services
+    finvex.gateway.composition -> finvex.gateway.ports_impl
+    finvex.gateway.__main__ -> finvex.gateway.factory
+    finvex.web.__main__ -> finvex.gateway.factory
+allow_indirect_imports = True

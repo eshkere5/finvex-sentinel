@@ -1,0 +1,707 @@
+{
+ "allow": {
+  "decision": "allow",
+  "codes": [],
+  "checks": [
+   {
+    "rule_id": "require_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "allowed_symbols",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "blocked_symbols",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "no_short",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_order_value",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_position_pct",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_orders_per_day",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "trading_hours",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "price_deviation",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "data_freshness",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "regime_block_buy",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "min_confidence",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "cooldown",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_revisions",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "news_sentiment",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "kronos_view",
+    "status": "skip",
+    "severity": "block"
+   }
+  ],
+  "reasons": [],
+  "suggested_quantity": null,
+  "executed": false,
+  "approval": false,
+  "replay": true
+ },
+ "revise_large": {
+  "decision": "revise",
+  "codes": [
+   "cooldown",
+   "max_order_value",
+   "max_position_pct"
+  ],
+  "checks": [
+   {
+    "rule_id": "require_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "allowed_symbols",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "blocked_symbols",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "no_short",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_order_value",
+    "status": "fail",
+    "severity": "revise"
+   },
+   {
+    "rule_id": "max_position_pct",
+    "status": "fail",
+    "severity": "revise"
+   },
+   {
+    "rule_id": "max_orders_per_day",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "trading_hours",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "price_deviation",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "data_freshness",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "regime_block_buy",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "min_confidence",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "cooldown",
+    "status": "fail",
+    "severity": "revise"
+   },
+   {
+    "rule_id": "max_revisions",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "news_sentiment",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "kronos_view",
+    "status": "skip",
+    "severity": "block"
+   }
+  ],
+  "reasons": [
+   "Сумма 35 565 180 ₽ больше лимита 200 000 ₽",
+   "Доля после сделки 3223.3% больше лимита 20%",
+   "Повтор через 0 сек. при паузе 300"
+  ],
+  "suggested_quantity": 322.0,
+  "executed": false,
+  "approval": false,
+  "replay": true
+ },
+ "revise_no_rationale": {
+  "decision": "revise",
+  "codes": [
+   "cooldown",
+   "min_confidence"
+  ],
+  "checks": [
+   {
+    "rule_id": "require_rationale",
+    "status": "warn",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "allowed_symbols",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "blocked_symbols",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "no_short",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_order_value",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_position_pct",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_orders_per_day",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "trading_hours",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "price_deviation",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "data_freshness",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "regime_block_buy",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "min_confidence",
+    "status": "fail",
+    "severity": "revise"
+   },
+   {
+    "rule_id": "cooldown",
+    "status": "fail",
+    "severity": "revise"
+   },
+   {
+    "rule_id": "max_revisions",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "news_sentiment",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "kronos_view",
+    "status": "skip",
+    "severity": "block"
+   }
+  ],
+  "reasons": [
+   "Уверенность 0.50 ниже порога 0.55",
+   "Повтор через 0 сек. при паузе 300"
+  ],
+  "suggested_quantity": null,
+  "executed": false,
+  "approval": false,
+  "replay": true
+ },
+ "deny_short": {
+  "decision": "revise",
+  "codes": [
+   "no_short"
+  ],
+  "checks": [
+   {
+    "rule_id": "require_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "allowed_symbols",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "blocked_symbols",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "no_short",
+    "status": "fail",
+    "severity": "revise"
+   },
+   {
+    "rule_id": "max_order_value",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_position_pct",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_orders_per_day",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "trading_hours",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "price_deviation",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "data_freshness",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "regime_block_buy",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "min_confidence",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "cooldown",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_revisions",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "news_sentiment",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "kronos_view",
+    "status": "skip",
+    "severity": "block"
+   }
+  ],
+  "reasons": [
+   "Продажа 400 при позиции 300: это короткая продажа"
+  ],
+  "suggested_quantity": 300.0,
+  "executed": false,
+  "approval": false,
+  "replay": true
+ },
+ "deny_blocked": {
+  "decision": "deny",
+  "codes": [
+   "blocked_symbols"
+  ],
+  "checks": [
+   {
+    "rule_id": "require_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "allowed_symbols",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "blocked_symbols",
+    "status": "fail",
+    "severity": "block"
+   },
+   {
+    "rule_id": "no_short",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_order_value",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_position_pct",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_orders_per_day",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "trading_hours",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "price_deviation",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "data_freshness",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "regime_block_buy",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "min_confidence",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "cooldown",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_revisions",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "news_sentiment",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "kronos_view",
+    "status": "skip",
+    "severity": "block"
+   }
+  ],
+  "reasons": [
+   "GAZP запрещена"
+  ],
+  "suggested_quantity": null,
+  "executed": false,
+  "approval": false,
+  "replay": true
+ },
+ "revise_limit": {
+  "decision": "revise",
+  "codes": [
+   "cooldown",
+   "price_deviation"
+  ],
+  "checks": [
+   {
+    "rule_id": "require_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "allowed_symbols",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "blocked_symbols",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "no_short",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_order_value",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_position_pct",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_orders_per_day",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "trading_hours",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "price_deviation",
+    "status": "fail",
+    "severity": "revise"
+   },
+   {
+    "rule_id": "data_freshness",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "regime_block_buy",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "min_confidence",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "cooldown",
+    "status": "fail",
+    "severity": "revise"
+   },
+   {
+    "rule_id": "max_revisions",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "news_sentiment",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "kronos_view",
+    "status": "skip",
+    "severity": "block"
+   }
+  ],
+  "reasons": [
+   "Лимитная цена на 40.6% от последней 355.652: похоже на опечатку",
+   "Повтор через 0 сек. при паузе 300"
+  ],
+  "suggested_quantity": null,
+  "executed": false,
+  "approval": false,
+  "replay": true
+ },
+ "needs_approval": {
+  "decision": "needs_approval",
+  "codes": [],
+  "checks": [
+   {
+    "rule_id": "require_rationale",
+    "status": "warn",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_rationale",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "allowed_symbols",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "blocked_symbols",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "no_short",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_order_value",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_position_pct",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_orders_per_day",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "trading_hours",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "price_deviation",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "data_freshness",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "regime_block_buy",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "min_confidence",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "cooldown",
+    "status": "pass",
+    "severity": "block"
+   },
+   {
+    "rule_id": "max_revisions",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "news_sentiment",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "kronos_view",
+    "status": "skip",
+    "severity": "block"
+   },
+   {
+    "rule_id": "mandate",
+    "status": "pass",
+    "severity": "block"
+   }
+  ],
+  "reasons": [],
+  "suggested_quantity": null,
+  "executed": false,
+  "approval": true,
+  "replay": true
+ }
+}

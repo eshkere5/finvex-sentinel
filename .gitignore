@@ -1,0 +1,74 @@
+# Секреты
+**/*key*.yaml
+**/*secret*.yaml
+**/agent_secrets*
+**/llm_shared*.yaml
+**/*.user.yaml
+**/backups/
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+backend/configs/llm_shared.yaml
+backend/configs/deepseek_news.yaml
+backend/configs/*.user.yaml
+backend/deploy/litellm/litellm_config.yaml
+
+# Внешние репозитории и данные
+**/third_party/Kronos/
+backend/Kronos/
+backend/data/
+backend/backups/
+backend/reports/
+backend/logs/
+**/research/results/
+backend/archive/
+backend/models/
+backend/weights/
+backups/
+# TSFM/Kronos: веса и кэш моделей не должны попадать в Git (путь задаётся FINVEX_TSFM_CACHE вне repo)
+**/.cache/
+**/huggingface/
+*.safetensors
+*.pt
+*.pth
+*.local
+Thumbs.db
+*.db
+*.sqlite
+*.db-wal
+*.db-shm
+finvex_for_cleanup_*.zip
+*.log
+*.bak
+*.tmp
+.DS_Store
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.import_linter_cache/
+*.egg-info/
+build/
+.ruff_cache/
+.mypy_cache/
+
+# UI
+ui/node_modules/
+ui/dist/
+ui/screenshots/
+ui/.env
+ui/.env.local
+ui/.env.*.local
+ui/.screenshots/
+ui/.taste-skill/
+# node_modules и сборки в любом вложенном UI-каталоге
+**/node_modules/
+**/.screenshots/
+screenshots/
+!docs/screenshots/
+node_modules/
+dist/

@@ -1,0 +1,52 @@
+{
+  "name": "finvex-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test:ui": "node scripts/test-ui.mjs",
+    "test:tokens": "node scripts/token-sync-test.mjs",
+    "test:terminal-dom": "node scripts/terminal-dom-smoke.mjs",
+    "test:journal-dom": "node scripts/journal-dom-smoke.mjs",
+    "test:agents-dom": "node scripts/agents-dom-smoke.mjs",
+    "test:rules-dom": "node scripts/rules-dom-smoke.mjs",
+    "test:settings-dom": "node scripts/settings-dom-smoke.mjs",
+    "test:mobile-dom": "node scripts/mobile-dom-smoke.mjs",
+    "test:realtime-dom": "node scripts/realtime-dom-smoke.mjs",
+    "test:realtime-reconnect": "node scripts/realtime-reconnect-smoke.mjs",
+    "test:analytics-dom": "node scripts/analytics-dom-smoke.mjs",
+    "test:modules-dom": "node scripts/modules-dom-smoke.mjs",
+    "test:lab-dom": "node scripts/lab-dom-smoke.mjs",
+    "test:mandates-dom": "node scripts/mandates-dom-smoke.mjs",
+    "test:approvals-dom": "node scripts/approvals-dom-smoke.mjs",
+    "test:chart-builders": "node scripts/chart-builders.test.mjs",
+    "test:terminal-markers": "node scripts/terminal-markers.test.mjs",
+    "test:charts-dom": "node scripts/charts-dom-smoke.mjs",
+    "test:budgets": "node scripts/check-budgets.mjs && node scripts/check-cwv.mjs",
+    "test:cwv": "node scripts/check-cwv.mjs",
+    "test:inp": "node scripts/check-inp.mjs",
+    "test:realtime-events": "node scripts/eventsource-dom-smoke.mjs"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "lightweight-charts": "^5.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.3"
+  }
+}

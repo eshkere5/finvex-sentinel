@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finvex"
+version = "0.2.1"
+description = "Аналитическая система для банков и брокеров: рыночные данные, прогноз Kronos, новостной риск, контур ограничений"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas", "httpx", "PyYAML", "openai", "feedparser", "requests",
+]
+
+[project.optional-dependencies]
+tsfm = ["torch>=2.0", "einops==0.8.1", "huggingface_hub>=0.33.1,<2", "safetensors>=0.6.2", "tqdm>=4.67.1", "matplotlib>=3.9,<4"]
+litellm = ["litellm[proxy]"]
+ml = ["torch", "transformers", "sentence-transformers", "einops", "huggingface_hub", "safetensors", "scikit-learn", "scipy", "statsmodels"]
+crypto = ["pybit"]
+tinkoff = ["t-tech-investments"]
+dev = ["pytest", "pytest-asyncio", "import-linter>=2.0", "matplotlib>=3.9,<4", "python-pptx", "statsmodels", "scipy", "pre-commit>=3.7"]
+
+[project.entry-points."finvex.providers"]
+
+[tool.setuptools]
+package-dir = {"" = "backend"}
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["finvex*"]
+
+[tool.setuptools.package-data]
+"finvex.analysis.kronos._vendor" = ["LICENSE", "UPSTREAM.json"]
+"finvex.data" = ["offline_candles/*.csv"]
+"finvex.web" = ["static/*.html", "static/*.js", "static/*.css", "static/*.svg", "static/robots.txt", "static/assets/*", "static/fonts/*"]

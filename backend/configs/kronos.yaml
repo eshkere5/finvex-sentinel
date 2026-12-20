@@ -1,0 +1,20 @@
+# configs/kronos.yaml
+# Runtime uses bundled inference code. Weights are prepared explicitly.
+enabled: true
+local_files_only: true
+allow_mock: false
+cache_ttl_seconds: 900
+cache_max_entries: 128
+model_name: NeoQuasar/Kronos-base
+tokenizer_name: NeoQuasar/Kronos-Tokenizer-base
+device: auto         # auto = cuda:0 при доступной CUDA, иначе cpu; можно явно cpu/cuda:0
+max_context: 512      # хардлимит для small/base, увеличивать нельзя
+prediction_length: 10  # значение по умолчанию; для 1d допустимо 5–20 баров
+timeframe_horizons:    # горизонт по таймфрейму, приоритетнее prediction_length
+  "15m": 16
+  "1h": 24
+  "4h": 24
+  "1d": 10
+sample_count: 8
+temperature: 1.0
+top_p: 0.9

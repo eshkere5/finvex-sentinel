@@ -1,0 +1,13 @@
+# Демо-профиль источников: только синтетические CSV, без сети и без исполнения.
+profile: demo
+default_market_data: demo_csv
+
+market_data:
+  demo_csv:
+    type: csv_file
+    params: {directory: finvex/data/offline_candles, venue: DEMO}
+
+# В демо-репозитории реальное исполнение отсутствует всегда.
+execution:
+  type: disabled
+  enabled: false

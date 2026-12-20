@@ -1,0 +1,183 @@
+/* Finvex design tokens.
+   This is the single source of truth for colour, type, radii, spacing, motion and layers.
+   Canvas/SVG charts mirror these values in src/lib/theme.ts because canvas cannot resolve CSS variables. */
+
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/onest-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/onest-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette */
+  --bg-base-rgb: 6 8 14;
+  --bg-card-rgb: 11 15 25;
+  --bg-elevated-rgb: 18 24 39;
+  --border-subtle-rgb: 27 36 56;
+  --border-active-rgb: 52 72 112;
+  --border-control-rgb: 86 104 135;
+  --text-primary-rgb: 229 236 247;
+  --text-secondary-rgb: 149 164 190;
+  --text-faint-rgb: 122 138 164;
+  --accent-steel-rgb: 104 137 196;
+  --accent-soft-rgb: 23 34 59;
+
+  --bg-base: rgb(var(--bg-base-rgb));
+  --bg-card: rgb(var(--bg-card-rgb));
+  --bg-elevated: rgb(var(--bg-elevated-rgb));
+  --border-subtle: rgb(var(--border-subtle-rgb));
+  --border-active: rgb(var(--border-active-rgb));
+  --border-control: rgb(var(--border-control-rgb));
+  --text-primary: rgb(var(--text-primary-rgb));
+  --text-secondary: rgb(var(--text-secondary-rgb));
+  --text-faint: rgb(var(--text-faint-rgb));
+  --accent-steel: rgb(var(--accent-steel-rgb));
+  --accent-soft: rgb(var(--accent-soft-rgb));
+
+  /* Verdict / risk semantics: marks, text and tinted chips */
+  --verdict-allow: #5fb491;
+  --verdict-allow-text: #7cc7a6;
+  --verdict-allow-bg: #12231c;
+  --verdict-allow-border: #2a4a3c;
+  --verdict-revise: #d9a441;
+  --verdict-revise-text: #e5b65c;
+  --verdict-revise-bg: #2a2112;
+  --verdict-revise-border: #4a3a1d;
+  --verdict-deny: #d5655f;
+  --verdict-deny-text: #e28a84;
+  --verdict-deny-bg: #2a1718;
+  --verdict-deny-border: #4a2a2c;
+
+  /* Steel tints and price marks */
+  --steel-200-rgb: 205 217 237;
+  --steel-300-rgb: 169 189 220;
+  --steel-400-rgb: 104 137 196;
+  --steel-500-rgb: 88 116 168;
+  --steel-600-rgb: 70 95 142;
+  --steel-700-rgb: 55 76 116;
+  --steel-chip-text: #b9cbea;
+  --price-up: #c7d2e4;
+  --price-down: #6f7c95;
+  /* Canvas/SVG chart mirrors; kept here so lib/theme.ts can be checked against one source. */
+  --chart-ink-3-rgb: 122 138 164;
+  --chart-ink-4-rgb: 92 107 134;
+
+  /* Graphite ramp used by legacy utilities while pages are migrated */
+  --graphite-50-rgb: 241 245 252;
+  --graphite-100-rgb: 229 236 247;
+  --graphite-200-rgb: 203 213 230;
+  --graphite-300-rgb: 169 183 205;
+  --graphite-400-rgb: 149 164 190;
+  --graphite-500-rgb: 124 140 168;
+  --graphite-600-rgb: 104 120 148;
+  --graphite-700-rgb: 52 72 112;
+  --graphite-800-rgb: 18 24 39;
+  --graphite-900-rgb: 11 15 25;
+  --graphite-950-rgb: 6 8 14;
+
+  --allow-200-rgb: 183 227 207;
+  --allow-300-rgb: 143 210 180;
+  --allow-400-rgb: 114 195 159;
+  --allow-500-rgb: 95 180 145;
+  --allow-600-rgb: 74 154 122;
+  --revise-200-rgb: 240 217 166;
+  --revise-300-rgb: 231 196 119;
+  --revise-400-rgb: 223 178 92;
+  --revise-500-rgb: 217 164 65;
+  --revise-600-rgb: 185 134 46;
+  --deny-200-rgb: 240 185 181;
+  --deny-300-rgb: 229 154 149;
+  --deny-400-rgb: 221 127 121;
+  --deny-500-rgb: 213 101 95;
+  --deny-600-rgb: 179 79 74;
+
+  /* Typography */
+  --font-display: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: Consolas, 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fs-page: 1.75rem;
+  --fs-section: 1rem;
+  --fs-value: 1.875rem;
+  --fs-body: 0.875rem;
+  --fs-small: 0.75rem;
+  --fs-label: 0.75rem;
+  --lh-page: 1.2;
+  --lh-section: 1.35;
+  --lh-value: 1.1;
+  --lh-body: 1.5;
+  --lh-small: 1.4;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii: strict, quiet controls; panels one step softer */
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  /* Layers */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-drawer: 50;
+  --z-tooltip: 60;
+  --z-toast: 70;
+
+  /* Shadows: floating surfaces only */
+  --shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.42), 0 2px 8px rgb(0 0 0 / 0.32);
+  --shadow-drawer: -24px 0 48px rgb(0 0 0 / 0.45);
+  --shadow-focus: 0 0 0 1px var(--accent-steel);
+  --selection-bg: rgb(104 137 196 / 0.28);
+  --overlay: rgb(0 0 0 / 0.5);
+
+  /* Motion: feedback only; data changes may use the UI duration */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --t-press: 100ms;
+  --t-hover: 160ms;
+  --t-ui: 220ms;
+  --t-data: 320ms;
+
+  --page-max: 1800px;
+  /* Terminal keeps 64vh tall, but never runs past the first 720p viewport. */
+  --terminal-chart-height: clamp(420px, min(64vh, calc(100vh - 286px)), 691.2px);
+}

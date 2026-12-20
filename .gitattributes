@@ -1,0 +1,3 @@
+# Build entrypoint and committed build must have stable LF line endings on Windows and Linux.
+ui/index.html text eol=lf
+backend/finvex/web/static/index.html text eol=lf
