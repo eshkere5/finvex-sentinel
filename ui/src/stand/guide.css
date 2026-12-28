@@ -1,0 +1,35 @@
+.stand-guide,
+.stand-guide-button {
+  position: fixed;
+  right: calc(var(--inspector-w, 0px) + 16px);
+  bottom: 16px;
+  z-index: 30;
+}
+
+.stand-guide-button { box-shadow: 0 0 0 1px var(--border-active), 0 8px 24px rgb(0 0 0 / 45%); }
+
+.stand-guide {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(600px, calc(100vh - 96px));
+  border: 1px solid var(--border-active);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 55%);
+  color: var(--text-primary);
+}
+
+.stand-guide header,
+.stand-guide footer { display: flex; flex: none; align-items: center; gap: 8px; }
+.stand-guide header { justify-content: space-between; padding: 14px 12px 6px 18px; }
+.stand-guide footer { padding: 10px 12px 12px 18px; border-top: 1px solid var(--border-subtle); }
+.stand-guide h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+
+.stand-guide dl { margin: 0; overflow-y: auto; padding: 0 18px 14px; font-size: 14px; line-height: 1.5; }
+.stand-guide dt { margin-top: 10px; color: var(--accent-steel); font-size: 13px; }
+.stand-guide dd { margin: 2px 0 0; text-wrap: pretty; }
+
+.stand-guide footer a { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; color: var(--text-secondary); font-size: 13px; }
+.stand-guide footer a:hover { color: var(--text-primary); }
+.stand-guide footer span { color: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }

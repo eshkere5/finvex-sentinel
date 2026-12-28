@@ -1,0 +1,4 @@
+title = "Finvex Sentinel"
+
+[extend]
+useDefault = true

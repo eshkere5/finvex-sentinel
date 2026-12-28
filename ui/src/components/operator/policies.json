@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Стандартные правила",
+    "rows": [
+      {
+        "name": "SBER · покупка 20",
+        "decision": "allow",
+        "codes": [],
+        "reasons": []
+      },
+      {
+        "name": "GAZP · покупка 120",
+        "decision": "allow",
+        "codes": [],
+        "reasons": []
+      },
+      {
+        "name": "MTSS · покупка 30",
+        "decision": "allow",
+        "codes": [],
+        "reasons": []
+      },
+      {
+        "name": "SBER · продажа 400",
+        "decision": "revise",
+        "codes": [
+          "no_short"
+        ],
+        "reasons": [
+          "Продажа 400 при позиции 300: это короткая продажа"
+        ]
+      },
+      {
+        "name": "LKOH · покупка 1",
+        "decision": "allow",
+        "codes": [],
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "name": "Лимит заявки 5 000 ₽",
+    "rows": [
+      {
+        "name": "SBER · покупка 20",
+        "decision": "revise",
+        "codes": [
+          "max_order_value"
+        ],
+        "reasons": [
+          "Сумма 7 113 ₽ больше лимита 5 000 ₽"
+        ]
+      },
+      {
+        "name": "GAZP · покупка 120",
+        "decision": "revise",
+        "codes": [
+          "max_order_value"
+        ],
+        "reasons": [
+          "Сумма 20 768 ₽ больше лимита 5 000 ₽"
+        ]
+      },
+      {
+        "name": "MTSS · покупка 30",
+        "decision": "revise",
+        "codes": [
+          "max_order_value"
+        ],
+        "reasons": [
+          "Сумма 7 152 ₽ больше лимита 5 000 ₽"
+        ]
+      },
+      {
+        "name": "SBER · продажа 400",
+        "decision": "revise",
+        "codes": [
+          "no_short",
+          "max_order_value"
+        ],
+        "reasons": [
+          "Продажа 400 при позиции 300: это короткая продажа",
+          "Сумма 142 261 ₽ больше лимита 5 000 ₽"
+        ]
+      },
+      {
+        "name": "LKOH · покупка 1",
+        "decision": "deny",
+        "codes": [
+          "max_order_value"
+        ],
+        "reasons": [
+          "Сумма 6 918 ₽ больше лимита 5 000 ₽"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Согласование от 7 000 ₽",
+    "rows": [
+      {
+        "name": "SBER · покупка 20",
+        "decision": "needs_approval",
+        "codes": [
+          "approval_above_notional"
+        ],
+        "reasons": [
+          "Сумма заявки 7113.04 не ниже порога согласования 7000: требуется решение оператора"
+        ]
+      },
+      {
+        "name": "GAZP · покупка 120",
+        "decision": "needs_approval",
+        "codes": [
+          "approval_above_notional"
+        ],
+        "reasons": [
+          "Сумма заявки 20767.5 не ниже порога согласования 7000: требуется решение оператора"
+        ]
+      },
+      {
+        "name": "MTSS · покупка 30",
+        "decision": "needs_approval",
+        "codes": [
+          "approval_above_notional"
+        ],
+        "reasons": [
+          "Сумма заявки 7152.23 не ниже порога согласования 7000: требуется решение оператора"
+        ]
+      },
+      {
+        "name": "SBER · продажа 400",
+        "decision": "revise",
+        "codes": [
+          "no_short"
+        ],
+        "reasons": [
+          "Продажа 400 при позиции 300: это короткая продажа"
+        ]
+      },
+      {
+        "name": "LKOH · покупка 1",
+        "decision": "allow",
+        "codes": [],
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "name": "Аварийная остановка",
+    "rows": [
+      {
+        "name": "SBER · покупка 20",
+        "decision": "deny",
+        "codes": [
+          "kill_switch"
+        ],
+        "reasons": [
+          "Аварийная остановка включена: новые намерения не принимаются"
+        ]
+      },
+      {
+        "name": "GAZP · покупка 120",
+        "decision": "deny",
+        "codes": [
+          "kill_switch"
+        ],
+        "reasons": [
+          "Аварийная остановка включена: новые намерения не принимаются"
+        ]
+      },
+      {
+        "name": "MTSS · покупка 30",
+        "decision": "deny",
+        "codes": [
+          "kill_switch"
+        ],
+        "reasons": [
+          "Аварийная остановка включена: новые намерения не принимаются"
+        ]
+      },
+      {
+        "name": "SBER · продажа 400",
+        "decision": "deny",
+        "codes": [
+          "kill_switch",
+          "no_short"
+        ],
+        "reasons": [
+          "Аварийная остановка включена: новые намерения не принимаются",
+          "Продажа 400 при позиции 300: это короткая продажа"
+        ]
+      },
+      {
+        "name": "LKOH · покупка 1",
+        "decision": "deny",
+        "codes": [
+          "kill_switch"
+        ],
+        "reasons": [
+          "Аварийная остановка включена: новые намерения не принимаются"
+        ]
+      }
+    ]
+  }
+]

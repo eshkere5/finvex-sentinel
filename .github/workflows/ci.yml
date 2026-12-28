@@ -1,0 +1,93 @@
+name: Finvex Sentinel CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Markdown links
+        run: python3 scripts/check_markdown_links.py
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install
+        working-directory: ui
+        run: npm ci
+      - name: Typecheck and build
+        working-directory: ui
+        run: npm run build
+      - name: Unit checks
+        working-directory: ui
+        run: npm test
+      - name: Stand in browser
+        working-directory: ui
+        run: npm run test:stand
+      - name: Keep the tested build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ui/dist
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar -xz
+      - name: Scan full history
+        run: |
+          ./gitleaks git . --config .gitleaks.toml --redact --no-banner \
+            --log-opts="--all --diff-merges=first-parent" --exit-code 1
+      - name: Scan current tracked tree
+        run: |
+          tmp="$RUNNER_TEMP/finvex-sentinel-tree"
+          rm -rf "$tmp"
+          mkdir -p "$tmp"
+          git archive --format=tar HEAD | tar -x -C "$tmp"
+          ./gitleaks dir "$tmp" --config .gitleaks.toml --redact --no-banner --exit-code 1
+
+  ci-required:
+    name: CI required
+    if: always()
+    needs: [docs, ui, gitleaks]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require success or explicit skip
+        run: |
+          echo '${{ toJson(needs) }}'
+          failed=$(echo '${{ toJson(needs) }}' | jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | .key')
+          if [ -n "$failed" ]; then
+            echo "Failed jobs: $failed"
+            exit 1
+          fi
+          echo "CI required passed."
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: ci-required
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
