@@ -168,10 +168,13 @@ try {
 
   await run('деньги агента', async () => {
     await open('balance');
+    const num = t => Number(t.replace(/[^\d]/g, ''));
+    const [had, spare] = await b.evaluate(`[document.querySelector('[data-amount]').value, document.body.innerText.match(/Не выделено\\s+([\\d\\s]+)/)[1]]`);
     await fill('[data-amount]', '4500');
     await press('Сохранить', '[data-wallet]');
     await wait(700);
-    await has('Не выделено 5 500');
+    const left = await b.evaluate(`document.body.innerText.match(/Не выделено\\s+([\\d\\s]+)/)[1]`);
+    assert.equal(num(left), num(spare) + num(had) - 4500);
   });
 
   await run('правило', async () => {

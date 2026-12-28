@@ -127,8 +127,9 @@ export interface PricePlan {
   created_at: string;
   expires_at: string | null;
   note: string;
-  /** Стоп и цель, которые агент назвал в покупке. */
+  /** Стоп, цель и срок, которые агент назвал в покупке. */
   agent?: string;
+  until?: string | null;
   blocked?: string;
   events: { ts: string; level: string; text: string }[];
   price: number | null;

@@ -175,7 +175,8 @@
 .fx-mod-switch:disabled { cursor:not-allowed; opacity:.5; }
 .fx-mod-stats { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:12px; }
 .fx-mod-stats[data-even] { grid-template-columns:repeat(3,minmax(0,1fr)); }
-@media (max-width:639px) { .fx-mod-stats[data-even] { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.fx-mod-stats[data-even="4"] { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:639px) { .fx-mod-stats[data-even], .fx-mod-stats[data-even="4"] { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .fx-mod-stats dt { font-size:12px; color:var(--text-secondary); }
 .fx-mod-stats dd { margin-top:4px; font-size:18px; color:var(--text-primary); white-space:nowrap; }
 .fx-mod-chip { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0 12px; border-radius:16px; background:var(--bg-elevated); font-size:13px; color:var(--text-primary); }

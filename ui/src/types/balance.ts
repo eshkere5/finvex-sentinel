@@ -14,6 +14,8 @@ export interface BalanceAccount {
   equity?: number;
   cash?: number;
   positions?: BalancePosition[];
+  /** Сколько ставок в портфеле и сколько из них независимых: похожие монеты ходят вместе. */
+  bets?: { count: number; of: number } | null;
   history: { ts: string; equity: number; cash: number }[];
 }
 

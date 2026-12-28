@@ -398,6 +398,7 @@ const WRITE: Record<string, [RegExp, Handler][]> = {
       if (body.url && !/^https:\/\/[^/]+/.test(body.url)) return refuse('Нужен адрес, который начинается с https.', 400);
       return Object.assign(db['/api/notice'], { enabled: !!body.url, host: body.url ? new URL(body.url).host : '', last: null });
     }],
+    [/^\/api\/notice\/telegram$/, ({ body }) => body.token ? refuse('Стенд не выходит в сеть и не принимает ключи.', 400) : db['/api/notice']],
     [/^\/api\/notice\/test$/, () => Object.assign(db['/api/notice'], { last: { at: at(), ok: false, error: 'стенд не выходит в сеть' } })],
     [/^\/api\/(settings|adapters)\/check$/, () => ({ ok: false, message: NO_NET })],
     [/^\/api\/execution-connections\/test$/, () => ({ ok: false, message: NO_NET })],

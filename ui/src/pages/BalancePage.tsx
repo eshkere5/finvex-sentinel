@@ -11,6 +11,7 @@ import type { AgentResult, BalanceAccount, BalancePosition, BalanceResp } from '
 
 const EquityChart = lazy(() => import('../components/charts/echarts/EquityEChart'));
 
+const bets = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const amount = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 6 });
 const NOTE: Partial<Record<BalanceResp['source'], string>> = {
   replay: 'Расчёт по тестовому прогону: свечи биржи настоящие, заявок не было, комиссия 0,1%',
@@ -86,10 +87,11 @@ function Account({ account }: { account: BalanceAccount }) {
           <p className="mt-1 font-display text-[34px] font-medium leading-none tracking-tight text-ink tabular-nums" data-equity>{money(equity, currency)}</p>
           {change !== null && start && points.length > 1 ? <p className={`mt-2 text-sm tabular-nums ${tone(change)}`}>{signed(change, currency)} · {percent.format((change / start) * 100)}%</p> : null}
         </div>
-        <dl className="fx-mod-stats grow sm:max-w-[520px]" data-even>
+        <dl className="fx-mod-stats grow sm:max-w-[640px]" data-even={account.bets ? 4 : 3}>
           <div><dt>Свободно</dt><dd className="tabular-nums">{money(cash, currency)}</dd></div>
           <div><dt>В позициях</dt><dd className="tabular-nums">{money(equity - cash, currency)}</dd></div>
           <div><dt>Просадка</dt><dd className="tabular-nums">{points.length > 1 ? `${exact.format(drawdown(points.map(p => p.equity)))}%` : '—'}</dd></div>
+          {account.bets ? <div title="По дневным ценам за 60 дней: бумаги, которые ходят вместе, считаются одной ставкой."><dt>Независимых ставок</dt><dd className="tabular-nums">{bets.format(account.bets.count)} из {account.bets.of}</dd></div> : null}
         </dl>
       </div>
       <div className="mt-5">

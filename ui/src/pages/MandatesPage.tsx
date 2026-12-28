@@ -224,6 +224,7 @@ export default function MandatesPage() {
   const [form, setForm] = useState<FormState>(blankForm);
   const [filter, setFilter] = useState<'all' | MandateStatus>('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const created = useRef<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -249,7 +250,8 @@ export default function MandatesPage() {
 
   useEffect(() => {
     if (!selectedId && items.length) setSelectedId([...items].sort(compareStatus)[0].id);
-    if (selectedId && !items.some(m => m.id === selectedId)) setSelectedId(null);
+    // Новый мандат выбран раньше, чем список перечитан: ждём его, а не возвращаемся к прежнему.
+    if (selectedId && selectedId !== created.current && !items.some(m => m.id === selectedId)) setSelectedId(null);
   }, [items, selectedId]);
 
   useEffect(() => {
@@ -320,8 +322,10 @@ export default function MandatesPage() {
         method: 'POST',
         body: { owner: form.owner, text: form.text.trim(), directive: form.directive.trim(), structure: structureFromForm(form) },
       });
-      list.reload();
+      created.current = r.item.id;
       setSelectedId(r.item.id);
+      setFilter('all');
+      list.reload();
       setNotice('Черновик создан. Проверьте структуру и активируйте мандат.');
       setForm({ ...blankForm(), text: '' });
     } catch (e) {

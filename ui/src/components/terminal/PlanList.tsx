@@ -23,7 +23,8 @@ function Row({ plan, price, desk, confirm, setConfirm, onEdit }: {
           <p className="text-sm text-ink">{plan.agent ? `Выход: ${plan.agent}` : PLAN_LABEL[plan.kind]} {plan.symbol}{plan.quantity > 0 && <span className={`ml-2 text-muted ${MONO}`}>{qtyText(plan.held ?? plan.quantity)}</span>}</p>
           <p className={`mt-0.5 text-[13px] text-muted ${MONO}`}>
             {levels.filter(Boolean).map(priceText).join(' / ')}
-            {plan.kind === 'buy' && plan.take ? ` / ${priceText(plan.take)}` : ''}{plan.stop ? `, стоп ${priceText(plan.stop)}` : ''}</p>
+            {plan.kind === 'buy' && plan.take ? ` / ${priceText(plan.take)}` : ''}{plan.stop ? `, стоп ${priceText(plan.stop)}` : ''}
+            {plan.until ? ` до ${verdictDateTime(plan.until).date.slice(0, 5)} ${verdictDateTime(plan.until).time.slice(0, 5)}` : ''}</p>
         </div>
         <div className="min-w-[120px] text-[13px]">
           <p className={state.tone}>{state.text}</p>

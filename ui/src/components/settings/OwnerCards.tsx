@@ -3,20 +3,26 @@ import { api, useApi } from '../../lib/api';
 import { errMsg } from '../../lib/timedApi';
 import { Card, Field, GhostButton, TextInput } from '../ui/form';
 
-interface Notice { enabled: boolean; host: string; last: { at: string; ok: boolean; error: string } | null }
+interface Sent { at: string; ok: boolean; error: string }
+interface Notice { enabled: boolean; host: string; last: Sent | null; telegram?: { enabled: boolean; bot: string; chat: string; last: Sent | null } }
 interface PassportCheck { valid: boolean; reason: string; own?: boolean; key_id?: string; agent?: string; owner?: string; valid_until?: string }
 
 const when = (iso: string): string => new Date(iso).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
+function LastSent({ sent }: { sent?: Sent | null }) {
+  return sent ? <p className={`text-sm ${sent.ok ? 'text-allow' : 'text-deny'}`}>{when(sent.at)}: {sent.ok ? 'доставлено' : `не доставлено, ${sent.error}`}</p> : null;
+}
+
 /** Куда Finvex сообщает о заявках, которые ждут согласия. */
 export function NoticeCard() {
   const notice = useApi<Notice>('/api/notice');
-  const [url, setUrl] = useState(''), [busy, setBusy] = useState(false), [err, setErr] = useState<string | null>(null);
+  const [url, setUrl] = useState(''), [bot, setBot] = useState(''), [chat, setChat] = useState('');
+  const [busy, setBusy] = useState(false), [err, setErr] = useState<string | null>(null);
   const run = async (path: string, body: unknown) => {
     setBusy(true); setErr(null);
     try {
       await api(path, { method: 'POST', body });
-      setUrl('');
+      setUrl(''); setBot(''); setChat('');
       notice.reload();
     } catch (e) {
       setErr(errMsg(e));
@@ -24,19 +30,33 @@ export function NoticeCard() {
       setBusy(false);
     }
   };
-  const d = notice.data;
+  const d = notice.data, tg = d?.telegram;
   return (
     <Card title="Уведомления о согласиях">
       <div className="space-y-3" data-card="notice">
-        <Field label="Адрес" hint={d?.enabled ? `Включено: ${d.host}. Пустое поле адрес не меняет.` : 'n8n, ntfy или свой сервис. Ответить из уведомления нельзя, согласие даётся в Finvex.'}>
+        {tg ? <div className="space-y-3" data-notice="telegram">
+          {tg.enabled
+            ? <p className="text-sm text-ink">Telegram: @{tg.bot}, чат {tg.chat}</p>
+            : <>
+              <Field label="Токен бота Telegram" hint="Создайте бота в @BotFather, напишите ему любое сообщение и вставьте токен.">
+                <TextInput type="password" value={bot} onChange={e => setBot(e.target.value)} spellCheck={false} autoComplete="off" />
+              </Field>
+              <Field label="Номер чата" hint="Нужен, только если боту писали несколько человек.">
+                <TextInput value={chat} onChange={e => setChat(e.target.value)} inputMode="numeric" autoComplete="off" />
+              </Field>
+            </>}
+          <GhostButton type="button" disabled={busy || (!tg.enabled && !bot.trim())} onClick={() => { void run('/api/notice/telegram', { token: bot, chat }); }}>{tg.enabled ? 'Отключить Telegram' : 'Подключить Telegram'}</GhostButton>
+          <LastSent sent={tg.last} />
+        </div> : null}
+        <Field label="Другой адрес" hint={d?.enabled ? `Включено: ${d.host}. Пустое поле адрес не меняет.` : 'n8n, ntfy или свой сервис.'}>
           <TextInput value={url} onChange={e => setUrl(e.target.value)} placeholder="https://" spellCheck={false} autoComplete="off" />
         </Field>
         <div className="flex flex-wrap gap-2">
           <GhostButton type="button" disabled={busy || !url.trim()} onClick={() => { void run('/api/notice', { url }); }}>Сохранить</GhostButton>
-          {d?.enabled ? <GhostButton type="button" disabled={busy} onClick={() => { void run('/api/notice/test', {}); }}>Проверить</GhostButton> : null}
+          {d?.enabled || tg?.enabled ? <GhostButton type="button" disabled={busy} onClick={() => { void run('/api/notice/test', {}); }}>Проверить</GhostButton> : null}
           {d?.enabled ? <GhostButton type="button" disabled={busy} onClick={() => { void run('/api/notice', { url: '' }); }}>Выключить</GhostButton> : null}
         </div>
-        {d?.last ? <p className={`text-sm ${d.last.ok ? 'text-allow' : 'text-deny'}`}>{when(d.last.at)}: {d.last.ok ? 'доставлено' : `не доставлено, ${d.last.error}`}</p> : null}
+        <LastSent sent={d?.last} />
         {err || notice.error ? <p role="alert" className="text-sm text-deny">{err ?? notice.error}</p> : null}
       </div>
     </Card>

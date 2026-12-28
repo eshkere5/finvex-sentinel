@@ -1,6 +1,7 @@
 import { publicMarket } from '../lib/marketVenues';
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { PolicyComparison } from '../components/operator/PolicyComparison';
+import { RuleResults } from '../components/operator/RuleResults';
 import { api, useApi } from '../lib/api';
 import type { Approval } from '../types/gateway';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -644,6 +645,7 @@ export default function RulesPage() {
             </ul>
           )}
         </section>
+        <RuleResults rules={data?.rules ?? {}} onPick={setSel} />
       </aside>
     </div>
     <PolicyComparison />
